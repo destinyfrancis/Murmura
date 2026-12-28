@@ -70,8 +70,17 @@ AGENTS.md
 # Audit / debug artifacts
 backend/scripts/audit_report_raw.json
 
-# Claude / Personal (never commit these)
-.claude/
+# Claude / Personal (never commit these, except the shared rehearse skill)
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/rehearse/
+!.claude/agents/
+.claude/agents/*
+!.claude/agents/rehearse-persona.md
+
+# Private rehearsals made with the rehearse skill
+rehearsals/
 NEXT_PHASES.md
 SYSTEM_ASSESSMENT.md
 academic_evaluation_report.md

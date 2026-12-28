@@ -67,7 +67,27 @@ In a fictional kingdom, two factions compete for control after the monarch disap
 
 ## Quick Start
 
-### Local
+### Easiest: Rehearse Inside Your Coding Agent
+
+No API key, server or installation. You need Python 3.9+ and either Claude Code or Google Antigravity.
+
+```bash
+git clone https://github.com/destinyfrancis/Murmura.git
+cd Murmura
+claude      # or open the folder in Antigravity
+```
+
+Then say what you plan to do:
+
+```text
+Rehearse this: I'm raising my gym's monthly fee by 15% from March. Here is the notice: ...
+```
+
+A few simulated people react, hear each other, and may change their minds. You get one page with the strongest
+objections, suggested edits and predictions to check later. It uses your existing Claude or Antigravity allowance.
+These are simulated people, not a survey, and the result is not a probability.
+
+### Full Workbench: Local
 
 Requirements:
 
@@ -343,7 +363,27 @@ Murmura 仍是早期專案，使用量正在建立中；因此 repo 先把可維
 
 ### 快速開始
 
-本地運行需要：
+#### 最簡單：喺 coding agent 入面預演
+
+唔使 API key、server 或安裝套件。只需要 Python 3.9 或以上，加 Claude Code 或 Google Antigravity。
+
+```bash
+git clone https://github.com/destinyfrancis/Murmura.git
+cd Murmura
+claude      # 或者用 Antigravity 打開資料夾
+```
+
+然後直接講你想做嘅事：
+
+```text
+預演一下：我間健身室 3 月起加價 15%，通知係咁寫：……
+```
+
+幾個模擬人物會各自反應、聽到對方講法，再決定會唔會改變立場。你會收到一頁報告，列出最大反對位、建議修改同日後可以核對嘅預測。過程使用你現有嘅 Claude 或 Antigravity 用量。人物係模擬出嚟，唔係真人調查，結果亦唔係機率。
+
+#### 完整工作台：本地運行
+
+需要：
 
 - Python 3.10 或 3.11
 - Node.js 18+
