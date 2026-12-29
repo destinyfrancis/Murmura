@@ -52,7 +52,12 @@ def test_get_agent_provider_model():
     assert provider == "openai"
     assert model == "gpt-4o"
 
-def test_get_agent_model_routing():
+def test_get_agent_model_routing(monkeypatch):
+    # Runtime overrides should be tested independently of a developer's
+    # machine-level .env values, especially when checking the lite fallback.
+    for key in ("LLM_PROVIDER", "AGENT_LLM_PROVIDER", "AGENT_LLM_MODEL", "AGENT_LLM_MODEL_LITE"):
+        monkeypatch.delenv(key, raising=False)
+
     # Configure strong and lite models
     runtime_settings.set_override("agent_llm_provider", "openrouter")
     runtime_settings.set_override("agent_llm_model", "anthropic/claude-3-opus")

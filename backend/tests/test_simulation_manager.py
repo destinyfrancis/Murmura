@@ -529,12 +529,14 @@ class TestBuildRunnerConfig:
     @pytest.mark.asyncio
     async def test_openrouter_provider(self, sim_db, mock_runner, valid_request, tmp_path):
         mgr = SimulationManager(runner=mock_runner)
-        with patch("backend.app.services.simulation_manager._PROJECT_ROOT", tmp_path):
-            created = await mgr.create_session(valid_request)
+        # The test is about the OpenRouter fallback, not a developer's local
+        # AGENT_LLM_* configuration.  Keep both session creation and config
+        # building on the provider default so CI and local runs agree.
+        with patch.dict(os.environ, {"OPENROUTER_API_KEY": "or-key-xyz"}, clear=True):
+            with patch("backend.app.services.simulation_manager._PROJECT_ROOT", tmp_path):
+                created = await mgr.create_session(valid_request)
 
-        loaded = await _load_session(created["session_id"])
-
-        with patch.dict(os.environ, {"OPENROUTER_API_KEY": "or-key-xyz"}):
+            loaded = await _load_session(created["session_id"])
             config = await _build_runner_config(loaded)
 
         assert config["llm_provider"] == "openrouter"
