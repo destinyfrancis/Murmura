@@ -27,6 +27,9 @@ If this skill is installed somewhere else, use the `scripts` folder next to this
 
 Pick the kind and read its guide: `guides/love.md`, `marriage.md`, `work.md`, `business.md`, `message.md`, `story.md`.
 
+Every kind except business is experimental: in a small blind test it did not give better advice than one direct answer.
+Tell the user that when you offer a size. Its use is practice and seeing how reactions feed each other.
+
 Say once, before the first question: files stay on this computer, but the text is sent to the AI model being used, so use
 made-up names. Then ask **one question at a time**, 5 to 8 in total. Every question can be skipped. The user may paste
 messages or notes instead. Ask for what was actually said and done, not for labels such as "selfish".
@@ -44,7 +47,7 @@ Tell the user what each size means and recommend standard:
 | Size | What happens | Cost |
 |---|---|---|
 | Quick | You play everyone. The report says it did not pass the checks | about one long reply |
-| Standard | 1 version, about 10 to 12 turns by separate agents | roughly 20,000 tokens a turn in Claude Code |
+| Standard | 1 version, about 10 to 12 turns by separate agents | roughly 23,000 tokens a turn in Claude Code |
 | Deep | 3 versions of the unknowns, or 2 to 3 options side by side | 3 times standard |
 
 Start only when the user agrees to the lists and the size. Always ask before deep.
@@ -59,7 +62,8 @@ at the end of this file. The script explains anything that is wrong.
 - `traits`: behaviour, each with `from` pointing at facts. Leave `from` empty for a guess. Do not write the ending into
   a trait: "goes quiet under pressure" is fine, "will refuse in the end" is not.
 - `secret`: only for something the user really knows or clearly marked as a guess in the lists.
-- `scenes`: 2 to 4 moments where things could turn. `beats` is the order of speakers. `[["a"],["b"]]` is a conversation;
+- `scenes`: 2 to 4 moments where things could turn. An opening sets time and place. Do not add a new problem to every
+  scene, or people react to that and stop reacting to each other. `beats` is the order of speakers. `[["a"],["b"]]` is a conversation;
   `[["a","b","c"]]` means they react at the same time without hearing each other. `hears` limits who hears whom.
 - `versions`: readings (`"kind": "reading"`) change an unknown; options (`"kind": "option"`) change what the user does.
 - `first_guess`: your own quick guess of everybody's final position, made before anything runs.
@@ -84,7 +88,7 @@ again with a fresh agent and the reason. Never edit a reply. Use `--mode solo` w
 Before a later scene starts, check that its opening still follows from what happened. If not, change only the
 circumstances with `... scene <run> --version <id> --scene <id> "new opening"`. Do not decide feelings or words there.
 
-The last step asks one or two people again without their personality. That is a quality check; run it the same way.
+The last step asks one or two people again without anything the user said about them. That is a quality check; run it the same way.
 
 ## 5. Finish
 
@@ -94,6 +98,8 @@ The last step asks one or two people again without their personality. That is a 
 `final.json` has `summary`, `patterns`, `try_next` (lists of up to 5 sentences), `revised_text` (may be empty) and 1 to 3
 `predictions`, each with `text` and `check_by` (YYYY-MM-DD). A prediction must be something the user can see happen or not.
 
+- First write the advice you would give from the material alone. Then change it only where the run gives a clear reason,
+  and say what the run added. If it added nothing, say that.
 - If a check failed, say so first. Do not explain it away.
 - Call something firm only if `firm` is true. With one version, say it was not tested against other explanations.
 - Quote the simulated people as simulated people. Never say what the real person thinks.
@@ -113,7 +119,7 @@ Give the user the link to `report.html` and to `index.html`, the list of all the
 ## What the checks mean
 
 Passing means the people came from the user's material, answered each other, knew only what they should, and behaved
-differently because of who they are. It does **not** mean the prediction is right. Only checked outcomes can show that.
+differently from just anyone in that role. It does **not** mean the prediction is right. Only checked outcomes can show that.
 
 ## Shape of a case
 

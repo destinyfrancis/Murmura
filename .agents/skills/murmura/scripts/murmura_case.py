@@ -12,6 +12,8 @@ from typing import Any
 LANGUAGES = {"zh-HK": "Hong Kong Traditional Chinese, in the everyday spoken style people use", "en": "English"}
 KINDS = ("love", "marriage", "work", "business", "message", "story")
 ADULTS_ONLY = ("love", "marriage")
+# Did not beat one direct answer in the blind test described in docs/evaluation.md.
+EXPERIMENTAL = ("love", "marriage", "work", "message", "story")
 MAX_TEXT = 20_000
 _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,30}")
 

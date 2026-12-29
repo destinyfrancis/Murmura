@@ -203,12 +203,12 @@ def _first_turn(case: dict[str, Any], person: str) -> tuple[str, int]:
 
 
 def probe_prompt(run: Path, person_id: str) -> str:
-    """The person's first moment again without personality, to see if the personality mattered."""
+    """The same first moment for anyone in this role, without what the user said about this person."""
     case = load_case(run)
     person = find(case["people"], person_id, "person")
     scene, beat = _first_turn(case, person_id)
     views = [{**v, "note": ""} for v in experience(run, case, case["versions"][0]["id"], scene, beat, person_id)]
-    return _prompt(case, f"Role: {person['role']}", _facts(case, person_id), views)
+    return _prompt(case, f"Role: {person['role']}", [], views)
 
 
 # ── Recording ────────────────────────────────────────────────────────────────

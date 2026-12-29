@@ -1,5 +1,7 @@
 # Public message, announcement or price change
 
+*Experimental: in a small blind test this kind did not give better advice than one direct answer.*
+
 **Ask about:** the exact text; who will read it; what they have, want and fear; what they were told before; who other
 people listen to; the last time something similar happened.
 

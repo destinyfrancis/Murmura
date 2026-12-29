@@ -1,5 +1,7 @@
 # Dating and early love
 
+*Experimental: in a small blind test this kind did not give better advice than one direct answer.*
+
 **Ask about:** how they met and where things stand; who starts contact and how that changed; the last three exchanges,
 pasted if possible; what each side has said they want; exes, distance, work or family in the way; what the user is
 afraid to ask.

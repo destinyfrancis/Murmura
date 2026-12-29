@@ -21,6 +21,7 @@ To **run** a simulation, follow `.agents/skills/murmura/SKILL.md`. This file is 
 | `.claude-plugin/` | Lets people install the skill in Claude Code from this repository |
 | `examples/` | One fictional, valid case per kind |
 | `tests/` | Everything that must stay true |
+| `docs/evaluation.md` | What was tested, and how it did. Update it when a test is repeated |
 
 ## Rules that must not break
 
@@ -31,7 +32,8 @@ To **run** a simulation, follow `.agents/skills/murmura/SKILL.md`. This file is 
 4. No made-up percentages or confidence. Accuracy may only come from checked outcomes.
 5. Nothing recorded is changed. "What if" makes a new folder.
 6. Couples are adults only. Violence, control and self-harm stop the simulation.
-7. `simulations/` is private and never committed.
+7. A kind leaves `EXPERIMENTAL` only after beating one direct answer in a blind test.
+8. `simulations/` is private and never committed.
 
 ## Working on it
 

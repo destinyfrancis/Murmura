@@ -70,7 +70,7 @@ claude plugin install murmura@murmura
 | Size | What runs | Use it when |
 |---|---|---|
 | Quick | One agent plays everyone. Marked as not passing | You want a rough idea |
-| Standard | About 10 to 12 separate turns, around 250,000 tokens in Claude Code | Most questions |
+| Standard | About 10 to 12 separate turns, around 280,000 tokens in Claude Code | Most questions |
 | Deep | 3 versions, 3 times the cost. Always asks first | The main unknown could change everything |
 
 ## What makes a run count
@@ -80,17 +80,30 @@ Every report opens with the result of four checks. If one fails, the report says
 - **People** come from your material. Guesses are marked.
 - **Interaction** is real: people react to each other's words.
 - **Information** stays private: nobody knows what they should not.
-- **Personality** matters: without it, the first reaction would have been different.
+- **Your material** matters: just anyone in that role would have reacted differently.
 
 Passing means the process was sound. It does **not** mean the prediction is right.
 
-<!-- EVIDENCE-EN -->
+## Does it work?
+
+Honestly: as practice, promising; as a source of better advice or predictions, **not shown yet**. We tested it on
+29 December 2026, on a very small scale:
+
+- **Better advice?** Judges who did not know which was which preferred one direct AI answer 17 times out of 24, and the
+  simulation 7 times. Only business came out ahead (3 of 4 votes, one case). The other five kinds are marked
+  **experimental**.
+- **Better predictions?** On five real conflicts with known outcomes, the simulation was right once. Asking the same model
+  directly was right 11 times out of 15.
+- **Do runs pass the checks?** 3 of 6 example runs passed. The other three just missed.
+
+Details, including what we changed along the way, are in [docs/evaluation.md](docs/evaluation.md).
 
 ## Limits
 
 - You tell one side of the story. The other person is a sketch, not them.
 - AI people tend to be more reasonable than real ones.
 - Files stay in `simulations/` on your computer, but the text goes to the AI model you use. Use made-up names.
+- In Antigravity, runs count towards your model quota. Do not start many at once.
 - Not therapy, legal, medical or investment advice. Couples are adults only. If there is violence, threats or control,
   Murmura stops and points to help.
 
@@ -160,7 +173,7 @@ claude plugin install murmura@murmura
 | 規模 | 會行啲咩 | 幾時用 |
 |---|---|---|
 | 快速 | 一個 agent 扮晒所有人，報告會標明不合格 | 想有個粗略概念 |
-| 標準 | 大約 10 至 12 個獨立回合，Claude Code 約用 25 萬 tokens | 大部分情況 |
+| 標準 | 大約 10 至 12 個獨立回合，Claude Code 約用 28 萬 tokens | 大部分情況 |
 | 深入 | 3 個版本，3 倍用量，一定會先問你 | 最大嘅未知可以改變成個結果 |
 
 ## 點先算合格
@@ -170,17 +183,26 @@ claude plugin install murmura@murmura
 - **人物**根據你嘅資料建立，估嘅部分會標明。
 - **互動**係真：人物回應對方講過嘅嘢。
 - **資訊**保密：冇人知道唔應該知嘅事。
-- **性格**有影響：攞走性格，第一個反應就會唔同。
+- **你嘅資料**有影響：換個同樣身份嘅普通人，第一個反應會唔同。
 
 合格代表過程可靠，**唔代表**預測準確。
 
-<!-- EVIDENCE-ZH -->
+## 有冇用？
+
+坦白講：用嚟練習同睇清相處模式，有潛質；用嚟攞更好嘅建議或者預測，**暫時未證明到**。2026 年 12 月 29 日做過一次好細規模嘅測試：
+
+- **建議有冇好啲？** 評審唔知邊份係邊份，24 票入面 17 票揀直接問一次 AI，7 票揀模擬。只有商業贏（一個個案，4 票攞 3 票），其餘 5 種標明**實驗**。
+- **預測有冇準啲？** 5 個有真實結果嘅衝突，模擬中 1 個；同一個 model 直接答，15 次中 11 次。
+- **過唔過到檢查？** 6 個例子有 3 個合格，其餘 3 個僅僅未達標。
+
+詳情同中途改過啲咩，睇 [docs/evaluation.md](docs/evaluation.md)。
 
 ## 限制
 
 - 你講嘅係一面之詞，模擬入面嘅對方只係素描，唔係本人。
 - AI 扮嘅人通常比真人講道理。
 - 檔案留喺你部電腦嘅 `simulations/`，但內容會傳去你用緊嘅 AI 模型，請用假名。
+- 喺 Antigravity 行會用你嘅 model 額度，唔好一次過開好多個。
 - 唔係心理治療、法律、醫療或者投資意見。情侶同夫妻模擬只限成年人。有暴力、威脅或者操控，Murmura 會停低並指向求助途徑。
 
 ## 舊版 Murmura

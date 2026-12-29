@@ -8,12 +8,14 @@ from typing import Any
 
 import murmura_check as check
 import murmura_play as play
-from murmura_case import read_json
+from murmura_case import EXPERIMENTAL, read_json
 
 WORDS = {
     "en": {
         "limits": "These are simulated people built from one side of the story. Use this to prepare and to spot "
         "patterns. It cannot tell you what will happen.",
+        "experimental": "Experimental: in our blind test, simulations of this kind did not give better advice than "
+        "asking once directly.",
         "qualified": "Passed the process checks. That does not mean the prediction is accurate.",
         "unqualified": "Did not pass the process checks. Treat this as a story, not as evidence.",
         "advice": "What this suggests",
@@ -41,7 +43,7 @@ WORDS = {
         "profile": "People are based on your material",
         "interaction": "People answer each other",
         "information": "Nobody knows what they should not",
-        "persona": "Personality changes the reaction",
+        "persona": "What you said about them changes the reaction",
         "versions_check": "Result holds when the unknowns change",
         "reality": "Compared with what really happened",
         "pass": "pass",
@@ -59,6 +61,7 @@ WORDS = {
     },
     "zh-HK": {
         "limits": "以下係模擬人物，而且只根據一方講法建立。用嚟準備同睇清相處模式，話唔到你知將來一定點。",
+        "experimental": "實驗性質：我哋做過盲測，呢類模擬畀嘅建議，未贏到直接問一次 AI。",
         "qualified": "過程檢查合格。呢個唔代表預測準確。",
         "unqualified": "過程檢查不合格。當故事睇，唔好當證據。",
         "advice": "結果提示",
@@ -86,7 +89,7 @@ WORDS = {
         "profile": "人物有根據你嘅資料",
         "interaction": "人物真係回應對方",
         "information": "冇人知道唔應該知嘅嘢",
-        "persona": "性格真係影響反應",
+        "persona": "你提供嘅人物資料真係影響反應",
         "versions_check": "改變未知位之後結果仍然成立",
         "reality": "同真實結果對過",
         "pass": "合格",
@@ -221,11 +224,12 @@ def render(run: Path) -> str:
     case, final, result = play.load_case(run), read_json(run / "final.json"), check.analyse(run)
     words = WORDS[case["language"]]
     gate, css = ("qualified", "note") if result["qualified"] else ("unqualified", "note bad")
+    trial = _tag("p", words["experimental"]) if case["kind"] in EXPERIMENTAL else ""
     revised = f'{_tag("h2", words["revised"])}<div class="card">{_tag("pre", final["revised_text"])}</div>'
     body = [
         _tag("h1", case["title"]),
         _tag("p", case["question"], "lead"),
-        f'<div class="{css}">{_tag("strong", words[gate])}{_tag("p", words["limits"])}</div>',
+        f'<div class="{css}">{_tag("strong", words[gate])}{_tag("p", words["limits"])}{trial}</div>',
         _tag("h2", words["advice"]),
         _tag("p", final["summary"], "lead"),
         _list(words["patterns"], final["patterns"]),

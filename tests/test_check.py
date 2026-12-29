@@ -141,3 +141,12 @@ def test_track_record_ignores_drafts_and_unchecked_runs(run, tmp_path):
     assert status(run, "reality") == "pass"
     with pytest.raises(CaseError, match="already"):
         check.record_outcome(run, ["right"], "")
+
+
+def test_opening_a_new_scene_is_not_counted_as_ignoring_the_other(run):
+    play.record_beat(run, "neutral", "s1", 1, {"ann": reply(option(-1, "You never help."))}, "isolated")
+    play.record_beat(run, "neutral", "s1", 2, {"bob": reply(option(-1, "No.", because="never help"))}, "isolated")
+    play.record_beat(run, "neutral", "s2", 1, {"bob": reply(option(-1, "Hello."))}, "isolated")
+    play.record_beat(run, "neutral", "s2", 2, {"ann": reply(option(-1, "What.", because="Hello"))}, "isolated")
+    probe_all(run)
+    assert next(c["value"] for c in check.analyse(run)["checks"] if c["code"] == "interaction") == 1.0

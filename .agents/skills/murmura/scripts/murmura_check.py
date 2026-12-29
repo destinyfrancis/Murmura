@@ -12,7 +12,7 @@ from murmura_case import CaseError, read_json, require, text, write_json
 CLEAR_GAP = 0.5  # average-stance gap below which options are called too close
 MIN_SOURCED = 0.5  # share of traits that must come from the user's material
 MIN_ANSWERING = 0.5  # share of answers that must be caused by someone else's words
-MIN_PERSONA_GAP = 0.5  # how far a personality must move the first reaction
+MIN_PERSONA_GAP = 0.5  # how far the material must move a first reaction; asking twice moves it 0.2 on average
 SECRET_WINDOW = 12  # characters of a secret repeated by someone else that count as a leak
 ENOUGH_CHECKS = 10
 VERDICTS = ("right", "wrong", "unclear")
@@ -44,7 +44,7 @@ def _interaction(run: Path, case: dict[str, Any]) -> dict[str, Any]:
         for scene, beat, _ in _all_beats(run, case, version["id"]):
             for person, turn in play.spoken(run, version["id"], scene, beat).items():
                 views = play.experience(run, case, version["id"], scene, beat, person)
-                heard = "\n".join(line for view in views for line in view["heard"])
+                heard = "\n".join(views[-1]["heard"])  # this scene only; a new scene may start with its own events
                 if heard and person not in users:
                     answers += 1
                     caused += play.quotes(turn["because"], heard)

@@ -1,5 +1,7 @@
 # Work
 
+*Experimental: in a small blind test this kind did not give better advice than one direct answer.*
+
 **Ask about:** what the user wants and by when; who decides and who has the decision-maker's ear; what was said last
 time; numbers and rules that matter; what the other side is under pressure about; what happens if nothing changes.
 

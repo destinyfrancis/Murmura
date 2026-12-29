@@ -159,10 +159,10 @@ def test_next_step_covers_every_version_then_probes_then_finish(run):
     assert play.next_step(run)["action"] == "finish"
 
 
-def test_probe_prompt_drops_the_personality_but_keeps_the_situation(run):
+def test_probe_prompt_keeps_the_situation_and_drops_all_the_user_said_about_the_person(run):
     prompt = play.probe_prompt(run, "ann")
     assert OPENING in prompt
-    for gone in ("raises problems", "fair split", "renting a flat"):
+    for gone in ("raises problems", "fair split", "renting a flat", "Ann feels ignored", "two jobs"):
         assert gone not in prompt
 
 

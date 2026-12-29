@@ -39,6 +39,15 @@ def test_report_says_what_the_positions_are_about(tmp_path):
     assert "sharing the housework" in pages.render(run)
 
 
+@pytest.mark.parametrize(("kind", "marked"), [("marriage", True), ("business", False)])
+def test_kinds_that_did_not_beat_a_direct_answer_are_marked(tmp_path, kind, marked):
+    run = play.create_run(make_case(kind=kind), tmp_path)
+    play_all(run)
+    probe_all(run)
+    check.finish_run(run, FINAL)
+    assert (pages.WORDS["en"]["experimental"] in pages.render(run)) is marked
+
+
 def test_failed_quality_gate_is_visible(tmp_path):
     run = play.create_run(make_case(), tmp_path)
     play_all(run, mode="solo")

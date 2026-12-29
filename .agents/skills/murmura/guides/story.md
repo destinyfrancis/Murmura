@@ -1,5 +1,7 @@
 # Story or event
 
+*Experimental: in a small blind test this kind did not give better advice than one direct answer.*
+
 **Ask about:** the world and its rules; who wants what; who holds a secret and who suspects; the event that starts it;
 what the user wants to find out, such as who breaks first.
 

@@ -1,5 +1,7 @@
 # Marriage and long relationships
 
+*Experimental: in a small blind test this kind did not give better advice than one direct answer.*
+
 **Ask about:** how long together and who depends on them; the argument that keeps coming back; how the last one started,
 turned and ended, in actual words if possible; what each side does to repair; money, family or health pressure; what
 the other person would say in their own defence.
