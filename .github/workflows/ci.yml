@@ -18,7 +18,7 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python: ["3.10", "3.14"]
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-24.04 # newer images no longer offer Python 3.9
             python: "3.9"
     steps:
       - uses: actions/checkout@v7
