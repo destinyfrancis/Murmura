@@ -2,11 +2,9 @@
 
 ## Verification
 
-- [ ] Backend tests run or not needed
-- [ ] Frontend build run or not needed
-- [ ] Documentation updated or not needed
+- [ ] `python3 -m pytest tests` passes
+- [ ] README and guides updated, or not needed
+- [ ] No private simulation or real person's story is included
 
 ## Notes
-
-Mention any migration, configuration, security, or compatibility impact.
 

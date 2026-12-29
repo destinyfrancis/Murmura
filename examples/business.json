@@ -1,0 +1,193 @@
+{
+  "title": "拆夥定重組",
+  "language": "zh-HK",
+  "kind": "business",
+  "question": "兩個拍檔仲有冇得傾？",
+  "issue": "兩個人繼續一齊做呢間咖啡店",
+  "facts": [
+    {
+      "id": "f1",
+      "text": "兩人各佔一半，開咗四年。",
+      "status": "fact",
+      "known_by": [
+        "kit",
+        "mei"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "過去六個月，平均每月蝕一萬二。",
+      "status": "fact",
+      "known_by": [
+        "kit",
+        "mei"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "阿傑日日喺舖頭，美美主要管數同社交媒體。",
+      "status": "fact",
+      "known_by": [
+        "kit",
+        "mei"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "阿傑覺得辛苦全部自己捱。",
+      "status": "feeling",
+      "known_by": [
+        "kit"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "租約三個月後到期。",
+      "status": "fact",
+      "known_by": [
+        "kit",
+        "mei",
+        "owner"
+      ]
+    },
+    {
+      "id": "f6",
+      "text": "美美講過唔想再入錢。",
+      "status": "fact",
+      "known_by": [
+        "kit",
+        "mei"
+      ]
+    },
+    {
+      "id": "f7",
+      "text": "業主肯唔肯減租。",
+      "status": "unknown",
+      "known_by": []
+    }
+  ],
+  "people": [
+    {
+      "id": "kit",
+      "name": "阿傑",
+      "role": "合伙人，負責舖面",
+      "goal": "保住間舖，工作分得公平",
+      "secret": "問過朋友借錢買起對方股份",
+      "traits": [
+        {
+          "text": "攰嗰陣講嘢好衝",
+          "from": [
+            "f3",
+            "f4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mei",
+      "name": "美美",
+      "role": "合伙人，負責數目",
+      "goal": "唔再蝕自己嘅積蓄",
+      "secret": "",
+      "traits": [
+        {
+          "text": "先攞數字出嚟講",
+          "from": [
+            "f2",
+            "f3"
+          ]
+        },
+        {
+          "text": "界線清楚，講過唔加錢就唔加",
+          "from": [
+            "f6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "owner",
+      "name": "何生",
+      "role": "業主",
+      "goal": "舖位唔好吉，租金穩陣",
+      "secret": "",
+      "traits": [
+        {
+          "text": "唔急，等人開價",
+          "from": [
+            "f5"
+          ]
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "books",
+      "title": "收舖後對數",
+      "opening": "星期日收舖後，美美攤開六個月嘅數簿。",
+      "beats": [
+        [
+          "mei"
+        ],
+        [
+          "kit"
+        ],
+        [
+          "mei"
+        ],
+        [
+          "kit"
+        ]
+      ]
+    },
+    {
+      "id": "rent",
+      "title": "同業主傾租約",
+      "opening": "三日後，何生嚟到舖頭傾續約，兩個拍檔都喺度。",
+      "beats": [
+        [
+          "owner"
+        ],
+        [
+          "kit"
+        ],
+        [
+          "owner"
+        ],
+        [
+          "mei"
+        ]
+      ]
+    },
+    {
+      "id": "decide",
+      "title": "最後期限前",
+      "opening": "續約死線前一晚，得返兩個拍檔。",
+      "beats": [
+        [
+          "kit"
+        ],
+        [
+          "mei"
+        ],
+        [
+          "kit"
+        ]
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "id": "neutral",
+      "label": "照用戶描述",
+      "kind": "reading",
+      "people": {}
+    }
+  ],
+  "first_guess": {
+    "kit": 1,
+    "mei": -1,
+    "owner": 1
+  }
+}

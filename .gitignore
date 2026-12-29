@@ -53,7 +53,7 @@ oasis_output/
 # Internal docs
 docs/superpowers/
 CLAUDE.md
-AGENTS.md
+AGENTS.legacy.local.md
 *PLAN*.md
 *plan*.md
 *ROADMAP*.md
@@ -70,8 +70,18 @@ AGENTS.md
 # Audit / debug artifacts
 backend/scripts/audit_report_raw.json
 
-# Claude / Personal (never commit these)
-.claude/
+# Claude / Personal (never commit these, except the shared murmura skill)
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/murmura/
+!.claude/agents/
+.claude/agents/*
+!.claude/agents/murmura-actor.md
+
+# Private simulations, including those made with the earlier rehearse skill
+/simulations/
+/rehearsals/
 NEXT_PHASES.md
 SYSTEM_ASSESSMENT.md
 academic_evaluation_report.md

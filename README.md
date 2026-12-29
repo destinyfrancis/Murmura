@@ -2,19 +2,14 @@
 
 # Murmura
 
-**A universal prediction workbench for turning raw text into simulated worlds, agent reactions, and explainable possible futures.**
+**Rehearse real situations with a small cast of AI people, inside the coding agent you already use.**
 
-將任何文字變成可模擬的世界：人物、動機、集體反應、風險和可能未來。
+用你已經有嘅 AI agent，喺現實行動之前，細細規模模擬一次。
 
 [![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-orange)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11-blue)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-async-009688)](https://fastapi.tiangolo.com/)
-[![Vue](https://img.shields.io/badge/Vue-3-42b883)](https://vuejs.org/)
-[![Vite](https://img.shields.io/badge/Vite-6-646cff)](https://vite.dev/)
+[![CI](https://github.com/destinyfrancis/Murmura/actions/workflows/ci.yml/badge.svg)](https://github.com/destinyfrancis/Murmura/actions/workflows/ci.yml)
 
-**Language / 語言:** [English](#english) · [中文](#中文)
-
-[Quick Start](#quick-start) · [How It Works](#how-it-works) · [Features](#features) · [Maintainers](#maintainers) · [Contributing](#contributing) · [License](#license)
+[English](#english) · [中文](#中文)
 
 </div>
 
@@ -22,453 +17,194 @@
 
 <a id="english"></a>
 
-## What Is Murmura?
+## What it does
 
-Murmura is a **general-purpose scenario simulation engine**. Give it a seed text, and it infers the actors, incentives, decisions, shocks, metrics, narratives, and feedback loops needed to explore what could happen next.
+You describe a situation. Your agent interviews you, sets up the people involved, and lets **separate agents** play them
+turn by turn. They hear each other, react, change their minds or refuse to. You get one page: what kept happening, where
+it turned, one small thing to try, and a few predictions to check later.
 
-It is built for questions like:
+| Kind | For example |
+|---|---|
+| Dating | Are they shy or not interested? Should I ask directly? |
+| Marriage | Why does the same argument keep coming back? |
+| Work | How do I ask for a raise, and who will block it? |
+| Business | Can these two partners still agree on anything? |
+| Public message | Which version of this price notice loses fewer members? |
+| Story | Who breaks first when the refugees reach the gate? |
 
-- How might groups react to a policy, market shock, conflict, product launch, or public narrative?
-- Which hidden stakeholders are not explicitly named in the source text?
-- What assumptions drive the result?
-- Which outcomes are stable, fragile, or highly sensitive to shocks?
-- Why did the forecast move in that direction?
+No API key, server or packages. You need Python 3.9+ and Claude Code, Antigravity, or another agent that can read files,
+run commands and start subagents. Runs use your normal plan.
 
-Murmura is not a crystal ball. It is a structured way to stress-test stories about complex systems.
+## Start
 
-## Why This Matters
-
-Open-source teams have strong tools for code, data, dashboards, and individual LLM reasoning, but fewer reproducible tools for turning an arbitrary scenario into a full simulated system: actors, incentives, hidden stakeholders, belief shifts, shocks, timelines, and explainable reports.
-
-Murmura is an early-stage project, so adoption is still growing. The repository is structured to make the work inspectable and maintainable from the start:
-
-- public AGPL-3.0-or-later license
-- local quickstart, Docker setup, and demo mode
-- CI for backend tests, integration tests, and frontend build
-- public benchmark fixtures and regression tests
-- contribution, maintainer, security, support, issue, and pull request workflows
-- bilingual English/Traditional Chinese interface and documentation
-
-The goal is to give researchers, civic technologists, builders, and open-source contributors a transparent workbench for scenario reasoning instead of a closed one-shot forecast.
-
-## Demo Inputs
-
-```text
-A new competitor enters a B2B supply chain market with aggressive pricing.
-```
-
-```text
-A central bank unexpectedly raises interest rates by 200 basis points.
-```
-
-```text
-In a fictional kingdom, two factions compete for control after the monarch disappears.
-```
-
-## Quick Start
-
-### Local
-
-Requirements:
-
-- Python 3.10 or 3.11
-- Node.js 18+
-- Git
+**Any agent:** open this folder and say what is going on.
 
 ```bash
 git clone https://github.com/destinyfrancis/Murmura.git
-cd Murmura
-make quickstart
 ```
 
-Then open:
+> Simulate this for me: my partner goes quiet whenever we argue about housework.
 
-```text
-http://localhost:5173
-```
-
-Daily development:
+**Claude Code, in every project:**
 
 ```bash
-make start      # backend :5001 + frontend :5173
-make stop       # stop local services
-make backend    # backend only
-make frontend   # frontend only
+claude plugin marketplace add destinyfrancis/Murmura
 ```
-
-### Docker
-
-Run with your own `.env`:
 
 ```bash
-cp .env.example .env
-docker compose up -d
+claude plugin install murmura@murmura
 ```
 
-Run demo mode without API keys:
+**Antigravity, in another project:** copy `.agents/skills/murmura` into that project's `.agents/skills/`.
 
-```bash
-docker compose --profile demo up -d
-```
+## How a simulation runs
 
-Run with observability:
+1. **Interview.** One question at a time, 5 to 8 in total. Skip any. Paste messages if you like.
+2. **Check the material.** Facts, feelings and unknowns are listed separately. You correct them.
+3. **Play.** Each person gets a fresh agent that sees only what that person could know. It offers three things the person
+   might do, and the script draws one, so you do not always get the politest story.
+4. **Change one thing.** A kinder or harsher reading of the other person, or another way of saying it.
+5. **Report.** With private thoughts, turning points and a list of what was assumed.
+6. **Come back.** Say what really happened. Murmura keeps score, wrong answers included.
 
-```bash
-docker compose --profile observability up -d
-```
+| Size | What runs | Use it when |
+|---|---|---|
+| Quick | One agent plays everyone. Marked as not passing | You want a rough idea |
+| Standard | About 10 to 12 separate turns, around 280,000 tokens in Claude Code | Most questions |
+| Deep | 3 versions, 3 times the cost. Always asks first | The main unknown could change everything |
 
-## How It Works
+## What makes a run count
 
-```mermaid
-flowchart LR
-    A["Seed Text"] --> B["1. Graph Build"]
-    B --> C["2. Environment Setup"]
-    C --> D["3. Simulation"]
-    D --> E["4. Report"]
-    E --> F["5. Interaction"]
+Every report opens with the result of four checks. If one fails, the report says so at the top.
 
-    B --> B1["Entities, relations, hidden stakeholders"]
-    C --> C1["Agents, decisions, metrics, shocks"]
-    D --> D1["Rounds, beliefs, factions, macro feedback"]
-    E --> E1["Evidence, uncertainty, explanation"]
-    F --> F1["Agent interviews and what-if follow-ups"]
-```
+- **People** come from your material. Guesses are marked.
+- **Interaction** is real: people react to each other's words.
+- **Information** stays private: nobody knows what they should not.
+- **Your material** matters: just anyone in that role would have reacted differently.
 
-| Step | What Happens |
-|---|---|
-| **1. Graph Build** | Seed text becomes a knowledge graph of entities, relationships, and implicit stakeholders. |
-| **2. Environment Setup** | Murmura selects a simulation mode, creates agents, hydrates memory, and builds scenario config. |
-| **3. Simulation** | Agents react across rounds, update beliefs, spread narratives, form factions, and respond to shocks. |
-| **4. Report** | The system generates an explainable report with timelines, drivers, probabilities, and uncertainty. |
-| **5. Interaction** | You can interview simulated agents and explore follow-up scenarios. |
+Passing means the process was sound. It does **not** mean the prediction is right.
 
-## Features
+## Does it work?
 
-| Capability | Description |
-|---|---|
-| **Universal seed input** | Works with news, policy, fiction, market events, company strategy, and custom scenarios. |
-| **Automatic actor discovery** | Finds explicit entities and hidden stakeholders without manual setup. |
-| **Knowledge graph reasoning** | Builds and visualizes relationships behind the scenario. |
-| **Agentic simulation** | Runs heterogeneous agents with goals, memories, beliefs, and behavioral profiles. |
-| **Belief and faction dynamics** | Tracks how positions spread, split, harden, or soften over time. |
-| **Shock testing** | Injects policy, macro, narrative, supply-chain, and social shocks. |
-| **What-if branches** | Compares alternative timelines and forked runs. |
-| **Explainable reports** | Produces evidence-linked reports instead of opaque one-shot answers. |
-| **Post-run interviews** | Lets you ask simulated actors why they acted, shifted, or resisted. |
-| **Runtime model settings** | Change providers, keys, and per-step models from the Settings UI. |
+Honestly: as practice, promising; as a source of better advice or predictions, **not shown yet**. We tested it on
+29 December 2026, on a very small scale:
 
-## Simulation Presets
+- **Better advice?** Judges who did not know which was which preferred one direct AI answer 17 times out of 24, and the
+  simulation 7 times. Only business came out ahead (3 of 4 votes, one case). The other five kinds are marked
+  **experimental**.
+- **Better predictions?** On five real conflicts with known outcomes, the simulation was right once. Asking the same model
+  directly was right 11 times out of 15.
+- **Do runs pass the checks?** 3 of 6 example runs passed. The other three just missed.
 
-| Preset | Agents | Rounds | Best For |
-|---|---:|---:|---|
-| `FAST` | 100 | 15 | Demos and smoke tests |
-| `STANDARD` | 300 | 20 | General scenario analysis |
-| `DEEP` | 500 | 30 | Research-style runs |
-| `LARGE` | 1,000 | 25 | Bigger stress tests |
-| `MASSIVE` | 3,000 | 20 | Heavy simulations |
-| `custom` | up to 50,000 | up to 100 | Advanced experiments |
-
-The OASIS simulation engine requires Python 3.10 or 3.11. On Python 3.12+, Murmura degrades gracefully and disables the Simulation step instead of crashing.
-
-## Architecture
-
-```text
-backend/
-  app/api/          FastAPI routers
-  app/domain/       domain packs, presets, and locale support
-  app/models/       Pydantic models and frozen dataclasses
-  app/services/     graph, simulation, reports, settings, analytics
-  app/utils/        database, LLM, logging, telemetry, security helpers
-  database/         SQLite schema
-  tests/            unit and integration tests
-
-frontend/
-  src/views/        app screens
-  src/components/   workbench UI components
-  src/api/          API clients
-  src/i18n/         Traditional Chinese and English copy
-  src/utils/        rendering and safety helpers
-
-data/
-  benchmarks/       public benchmark fixtures
-```
-
-## Maintainers
-
-Murmura is maintained by `destinyfrancis`.
-
-Maintainer responsibilities include:
-
-- reviewing issues and pull requests
-- keeping the local quickstart, Docker setup, and CI workflows working
-- triaging security reports and dependency risks
-- maintaining public benchmark fixtures and regression tests
-- preparing releases and documenting breaking changes
-
-See [MAINTAINERS.md](MAINTAINERS.md) for the current maintainer list and project stewardship notes.
-
-## Tech Stack
-
-| Layer | Stack |
-|---|---|
-| Backend | FastAPI, Python 3.10/3.11, Pydantic V2, aiosqlite |
-| Frontend | Vue 3, Vite, vue-i18n |
-| Simulation | OASIS Agentic Engine via subprocess IPC |
-| Database | SQLite WAL, schema migrations, runtime settings store |
-| Analytics | DuckDB, LanceDB embeddings |
-| LLM Providers | OpenRouter, Google, OpenAI-compatible providers, per-step overrides |
-
-## Configuration
-
-Start from the example file:
-
-```bash
-cp .env.example .env
-```
-
-Common settings:
-
-| Variable | Purpose |
-|---|---|
-| `DEMO_MODE` | Run without live model keys when set to `true`. |
-| `OPENROUTER_API_KEY` | Default key for agent generation and simulation decisions. |
-| `GOOGLE_API_KEY` | Optional key for Google report models. |
-| `AGENT_LLM_PROVIDER` | Default agent provider. |
-| `AGENT_LLM_MODEL` | Main agent model. |
-| `AGENT_LLM_MODEL_LITE` | Lower-cost model for background agents. |
-| `LLM_PROVIDER` | Default report provider. |
-| `AUTH_SECRET_KEY` | JWT signing key. Required when `DEBUG=false`. |
-| `DATA_ENCRYPTION_KEY` | Encrypts API keys and connector/session secrets at rest. |
-| `DATABASE_PATH` | SQLite database path. Defaults to `data/murmura.db`. |
-
-Model selection can also be changed from the Settings page without restarting the server.
-
-## API Surface
-
-Murmura exposes a FastAPI backend on port `5001` during local development.
-
-| Area | Examples |
-|---|---|
-| Graph | `POST /graph/build`, `GET /graph/{id}` |
-| Simulation | `POST /simulation/quick-start`, `POST /simulation/start`, `GET /simulation/{id}/status` |
-| Report | `POST /report/{id}/generate`, `GET /report/{id}/pdf` |
-| Settings | `GET /api/settings`, `PUT /api/settings`, `POST /api/settings/test-key` |
-| Interaction | agent interviews, public report views, follow-up analysis |
-
-Run the backend locally and visit the generated FastAPI docs for exact request and response schemas.
-
-## Testing
-
-```bash
-make test          # unit tests
-make test-int      # integration tests
-make test-all      # full test suite
-make test-cov      # HTML coverage report
-make test-changed  # tests related to changed files
-```
-
-Frontend:
-
-```bash
-cd frontend
-npm run build
-npm run dev
-```
-
-## Contributing
-
-Contributions are welcome for bug fixes, documentation, tests, domain packs, provider integrations, and simulation reliability work.
-
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). For security issues, please do not open a public issue; follow [SECURITY.md](SECURITY.md).
-
-## Public Repo Hygiene
-
-This repository is intended to be public source code. Keep local state and secrets out of Git:
-
-- Do not commit `.env`, `.env.local`, real API keys, tokens, private keys, or credentials.
-- Do not commit generated reports, local logs, SQLite databases, vector stores, session data, coverage output, or build output.
-- Keep durable architecture decisions in this README or concise public docs.
-- Keep private plans, audits, scratch notes, and local workflow files out of the repository.
-
-Relevant ignored paths include `.env`, `logs/`, `reports/`, `data/sessions/`, `data/reality_seeds/`, `data/vector_store/`, `frontend/dist/`, `htmlcov/`, and cache directories.
-
-## Use Cases
-
-| Domain | Example Question |
-|---|---|
-| Public policy | Which groups may support, oppose, or quietly resist this proposal? |
-| Markets | How could a rate shock affect sentiment, liquidity, and narrative risk? |
-| Companies | How may customers, suppliers, employees, and competitors react to a strategy shift? |
-| Geopolitics | Which actors may escalate, de-escalate, hedge, or exploit uncertainty? |
-| Public narrative | How could a message spread across platforms and communities? |
-| Fiction | How would factions in a story world respond to a major shock? |
-| Research | Which assumptions matter most, and where is the forecast fragile? |
+Details, including what we changed along the way, are in [docs/evaluation.md](docs/evaluation.md).
 
 ## Limits
 
-Murmura is for exploration, research, and scenario stress-testing. It is not a substitute for professional judgment.
+- You tell one side of the story. The other person is a sketch, not them.
+- AI people tend to be more reasonable than real ones.
+- Files stay in `simulations/` on your computer, but the text goes to the AI model you use. Use made-up names.
+- In Antigravity, runs count towards your model quota. Do not start many at once.
+- Not therapy, legal, medical or investment advice. Couples are adults only. If there is violence, threats or control,
+  Murmura stops and points to help.
 
-Do not use Murmura as the only basis for:
+## The earlier Murmura
 
-- financial trading
-- legal advice
-- medical decisions
-- safety-critical decisions
-- regulatory or actuarial reporting
+The full workbench with a web app, OASIS engine and forecasting is kept at the tag
+[`legacy-workbench`](https://github.com/destinyfrancis/Murmura/tree/legacy-workbench). It is no longer maintained.
 
-Good simulations need good input. Provide context, time horizon, actors, uncertainty, and the question you actually care about.
+## Credits
+
+The design borrows ideas, not code, from [Concordia](https://github.com/google-deepmind/concordia) (a game master),
+[TinyTroupe](https://github.com/microsoft/TinyTroupe) (drawing actions outside the model),
+[Sotopia](https://github.com/sotopia-lab/sotopia) (private goals) and
+[genagents](https://github.com/joonspk-research/genagents) (people built from interviews).
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [AGPL-3.0-or-later](LICENSE)
+
+---
 
 <a id="中文"></a>
 
-## 中文
+## 做到啲咩
 
-### Murmura 是什麼？
+你講低件事，agent 會逐條問題訪問你，跟住由**各自獨立嘅 agent** 扮演入面嘅人，一句一句互動。佢哋會聽到對方講咩、會反應、會改變主意，亦會死都唔肯改。最後得一頁結果：咩模式重複出現、喺邊度轉折、可以試嘅一小步，同埋幾個日後可以對答案嘅預測。
 
-Murmura 是一個通用預測引擎。你輸入一段文字，它會自動推斷角色、持份者、信念、決策、衝擊、指標和可能結果，然後用多代理人模擬去探索「接下來可能會發生什麼」。
+| 種類 | 例子 |
+|---|---|
+| 戀愛 | 佢係慢熱定係冇興趣？我應唔應該直接問？ |
+| 婚姻 | 點解成日為同一件事嘈？ |
+| 工作 | 點開口加人工，邊個會卡住？ |
+| 商業 | 兩個拍檔仲有冇得傾？ |
+| 公開訊息 | 邊個版本嘅加價通告少啲人走？ |
+| 故事 | 難民去到城門，邊個會先頂唔順？ |
 
-適合用於政策、公司策略、市場衝擊、公共敘事、地緣政治、研究和 fiction worldbuilding。它可以幫你做情景推演和壓力測試，但不應作為金融、法律、醫療或安全關鍵決策的唯一依據。
+唔使 API key、伺服器或者安裝套件。需要 Python 3.9+，同埋 Claude Code、Antigravity 或者其他識讀檔案、行指令、開 subagent 嘅 agent。用你本身嘅計劃額度。
 
-### 為什麼這個專案重要？
+## 開始
 
-開源社群有很多 code、data、dashboard 和單次 LLM 分析工具，但較少有可重現、可檢查的工具，可以把任意場景文字轉成一個完整模擬系統：角色、誘因、隱含持份者、信念變化、衝擊、時間線和可解釋報告。
-
-Murmura 仍是早期專案，使用量正在建立中；因此 repo 先把可維護性、可貢獻性和安全回報流程補齊，包括 AGPL 開源授權、quickstart、Docker demo、CI、測試、benchmark fixtures、contribution/security/support 文件和 issue/PR workflows。
-
-### 快速開始
-
-本地運行需要：
-
-- Python 3.10 或 3.11
-- Node.js 18+
-- Git
+**任何 agent：** 打開呢個資料夾，直接講發生咩事。
 
 ```bash
 git clone https://github.com/destinyfrancis/Murmura.git
-cd Murmura
-make quickstart
 ```
 
-然後打開：
+> 幫我模擬下：每次為家務嘈交，另一半就收聲。
 
-```text
-http://localhost:5173
-```
-
-日常開發：
+**Claude Code，喺所有 project 都用到：**
 
 ```bash
-make start      # backend :5001 + frontend :5173
-make stop       # 停止本地服務
-make backend    # 只啟動後端
-make frontend   # 只啟動前端
+claude plugin marketplace add destinyfrancis/Murmura
 ```
-
-Docker：
 
 ```bash
-cp .env.example .env
-docker compose up -d
+claude plugin install murmura@murmura
 ```
 
-無 API key demo mode：
+**Antigravity，喺其他 project 用：** 將 `.agents/skills/murmura` 抄去嗰個 project 嘅 `.agents/skills/`。
 
-```bash
-docker compose --profile demo up -d
-```
+## 一次模擬點行
 
-### 運作方式
+1. **訪問：** 每次一條，總共 5 至 8 條，條條都可以跳過，亦可以貼對話紀錄。
+2. **對資料：** 事實、感受、未知分開列，你改啱先開始。
+3. **互動：** 每個人由全新 agent 扮，只見到嗰個人應該知嘅嘢。佢提出三個可能反應，由程式抽一個，咁就唔會次次都係最有禮貌嗰個版本。
+4. **換條件：** 將對方諗得好啲或者差啲，或者換另一種講法，再行一次。
+5. **報告：** 包括冇講出口嘅諗法、轉捩點，同埋有邊啲係假設。
+6. **返嚟對答案：** 話返實際發生咩事，估錯都會照記。
 
-| 步驟 | 內容 |
-|---|---|
-| **1. 建立圖譜** | 將 seed text 轉成實體、關係和隱含持份者。 |
-| **2. 建立環境** | 選擇模擬模式，建立 agents，初始化記憶和 scenario config。 |
-| **3. 運行模擬** | Agents 逐回合反應、更新信念、形成派系並回應衝擊。 |
-| **4. 生成報告** | 輸出時間線、驅動因素、概率、不確定性和可解釋分析。 |
-| **5. 互動追問** | 訪談模擬角色，或測試新的 what-if 情境。 |
+| 規模 | 會行啲咩 | 幾時用 |
+|---|---|---|
+| 快速 | 一個 agent 扮晒所有人，報告會標明不合格 | 想有個粗略概念 |
+| 標準 | 大約 10 至 12 個獨立回合，Claude Code 約用 28 萬 tokens | 大部分情況 |
+| 深入 | 3 個版本，3 倍用量，一定會先問你 | 最大嘅未知可以改變成個結果 |
 
-### 主要功能
+## 點先算合格
 
-| 功能 | 說明 |
-|---|---|
-| **通用輸入** | 支援新聞、政策、fiction、市場事件、公司策略和自訂情境。 |
-| **自動尋找角色** | 找出明示實體和未被直接提到的隱含持份者。 |
-| **知識圖譜推理** | 建立並視覺化場景背後的關係。 |
-| **多代理人模擬** | 使用具有目標、記憶、信念和行為特徵的 agents。 |
-| **信念與派系動態** | 追蹤觀點如何擴散、分裂、強化或降溫。 |
-| **衝擊測試** | 注入政策、宏觀、敘事、供應鏈和社會衝擊。 |
-| **What-if 分支** | 比較不同時間線和 forked runs。 |
-| **可解釋報告** | 產生有證據鏈和推理脈絡的報告。 |
-| **模擬角色訪談** | 追問 agents 為什麼行動、改變或抗拒。 |
-| **即時模型設定** | 在 Settings UI 內更換 provider、API key 和每一步模型。 |
+每份報告一開頭就顯示四項檢查，有一項唔過，就會寫明不合格。
 
-### 設定
+- **人物**根據你嘅資料建立，估嘅部分會標明。
+- **互動**係真：人物回應對方講過嘅嘢。
+- **資訊**保密：冇人知道唔應該知嘅事。
+- **你嘅資料**有影響：換個同樣身份嘅普通人，第一個反應會唔同。
 
-先複製公開範例檔：
+合格代表過程可靠，**唔代表**預測準確。
 
-```bash
-cp .env.example .env
-```
+## 有冇用？
 
-常用設定：
+坦白講：用嚟練習同睇清相處模式，有潛質；用嚟攞更好嘅建議或者預測，**暫時未證明到**。2026 年 12 月 29 日做過一次好細規模嘅測試：
 
-| 變數 | 用途 |
-|---|---|
-| `DEMO_MODE` | 設為 `true` 時可不用 live model key。 |
-| `OPENROUTER_API_KEY` | 預設 agent generation 和 simulation decisions key。 |
-| `GOOGLE_API_KEY` | Google report model 的可選 key。 |
-| `AGENT_LLM_PROVIDER` | 預設 agent provider。 |
-| `AGENT_LLM_MODEL` | 主要 agent model。 |
-| `AGENT_LLM_MODEL_LITE` | 背景 agents 使用的低成本模型。 |
-| `LLM_PROVIDER` | 預設 report provider。 |
-| `AUTH_SECRET_KEY` | JWT 簽名 key；`DEBUG=false` 時必須設定。 |
-| `DATA_ENCRYPTION_KEY` | 用於加密 API keys 和 connector/session secrets。 |
-| `DATABASE_PATH` | SQLite database path，預設為 `data/murmura.db`。 |
+- **建議有冇好啲？** 評審唔知邊份係邊份，24 票入面 17 票揀直接問一次 AI，7 票揀模擬。只有商業贏（一個個案，4 票攞 3 票），其餘 5 種標明**實驗**。
+- **預測有冇準啲？** 5 個有真實結果嘅衝突，模擬中 1 個；同一個 model 直接答，15 次中 11 次。
+- **過唔過到檢查？** 6 個例子有 3 個合格，其餘 3 個僅僅未達標。
 
-### 測試
+詳情同中途改過啲咩，睇 [docs/evaluation.md](docs/evaluation.md)。
 
-```bash
-make test          # unit tests
-make test-int      # integration tests
-make test-all      # full test suite
-make test-cov      # HTML coverage report
-make test-changed  # 只跑與改動相關的測試
-```
+## 限制
 
-前端：
+- 你講嘅係一面之詞，模擬入面嘅對方只係素描，唔係本人。
+- AI 扮嘅人通常比真人講道理。
+- 檔案留喺你部電腦嘅 `simulations/`，但內容會傳去你用緊嘅 AI 模型，請用假名。
+- 喺 Antigravity 行會用你嘅 model 額度，唔好一次過開好多個。
+- 唔係心理治療、法律、醫療或者投資意見。情侶同夫妻模擬只限成年人。有暴力、威脅或者操控，Murmura 會停低並指向求助途徑。
 
-```bash
-cd frontend
-npm run build
-npm run dev
-```
+## 舊版 Murmura
 
-### 公開 Repo 衛生守則
-
-- 不要提交 `.env`、真實 API keys、tokens、private keys 或 credentials。
-- 不要提交生成報告、本地 logs、SQLite DB、vector stores、session data、coverage output 或 build output。
-- 長期架構決策應放在 README 或簡潔公開文件中。
-- 私人 plan、audit、scratch notes 和本地 workflow 檔案不要放入 repo。
-
-### 限制
-
-Murmura 適合探索、研究和情景壓力測試，不是專業判斷的替代品。
-
-不要把 Murmura 作為以下事項的唯一依據：
-
-- 金融交易
-- 法律意見
-- 醫療決策
-- 安全關鍵決策
-- 監管或精算報告
-
-## License
-
-Murmura is licensed under the **GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)**.
-
-Commercial use is allowed under the AGPL. If you modify Murmura and distribute it, or run a modified version as a network service, you must provide the corresponding source code under the same license terms.
-
-AGPL 允許商業使用。若你修改 Murmura 並分發，或把修改版作為網絡服務提供，通常需要按同一授權條款公開相應源碼。
-
-This license is OSI-approved and is intended to keep improvements to network-hosted versions available to the community.
-
-Copyright (c) 2026 destinyfrancis. All rights reserved.
+有網頁介面、OASIS 引擎同預測功能嘅完整版本，保留喺 tag [`legacy-workbench`](https://github.com/destinyfrancis/Murmura/tree/legacy-workbench)，唔再維護。

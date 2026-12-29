@@ -1,0 +1,181 @@
+{
+  "title": "健身室加價通告",
+  "language": "zh-HK",
+  "kind": "message",
+  "question": "邊個版本會少啲人走，邊個會帶頭反對？",
+  "issue": "接受健身室新收費",
+  "facts": [
+    {
+      "id": "f1",
+      "text": "月費四年冇加過。",
+      "status": "fact",
+      "known_by": [
+        "reg",
+        "coach",
+        "quiet",
+        "new"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "附近新開咗一間 $380 嘅健身室。",
+      "status": "fact",
+      "known_by": [
+        "reg",
+        "new"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "夜晚繁忙時間成日要排隊等器材。",
+      "status": "fact",
+      "known_by": [
+        "reg",
+        "quiet",
+        "new"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "熟客群組有六十幾人。",
+      "status": "fact",
+      "known_by": [
+        "reg",
+        "coach",
+        "quiet"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "有幾多人真係會轉場。",
+      "status": "unknown",
+      "known_by": []
+    }
+  ],
+  "people": [
+    {
+      "id": "reg",
+      "name": "輝哥",
+      "role": "四年熟客，群組管理員",
+      "goal": "覺得自己受重視",
+      "secret": "",
+      "traits": [
+        {
+          "text": "有嘢唔滿就喺群組直講",
+          "from": [
+            "f4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coach",
+      "name": "Ken",
+      "role": "教練",
+      "goal": "學生唔好走",
+      "secret": "",
+      "traits": [
+        {
+          "text": "想幫公司講好說話，又唔想得罪學生",
+          "from": [
+            "f4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiet",
+      "name": "阿敏",
+      "role": "夜晚先嚟嘅會員，好少出聲",
+      "goal": "穩定有得練",
+      "secret": "諗緊手頭要慳啲",
+      "traits": [
+        {
+          "text": "唔出聲，直接用腳投票",
+          "from": []
+        },
+        {
+          "text": "最煩排隊",
+          "from": [
+            "f3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new",
+      "name": "Jason",
+      "role": "入會兩個月",
+      "goal": "抵玩",
+      "secret": "",
+      "traits": [
+        {
+          "text": "成日格價",
+          "from": [
+            "f2"
+          ]
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "read",
+      "title": "睇到通告",
+      "opening": "健身室貼出通告：「由下月一號起，月費由 $400 調整至 $460。多謝支持。」",
+      "beats": [
+        [
+          "reg",
+          "coach",
+          "quiet",
+          "new"
+        ],
+        [
+          "reg",
+          "coach",
+          "quiet",
+          "new"
+        ]
+      ]
+    },
+    {
+      "id": "group",
+      "title": "第二晚",
+      "opening": "第二晚八點，四個人喺健身室入口碰到面，傾起張通告。",
+      "beats": [
+        [
+          "reg",
+          "coach"
+        ],
+        [
+          "quiet",
+          "new"
+        ]
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "id": "short",
+      "label": "短通告",
+      "kind": "option",
+      "openings": {
+        "read": "健身室貼出通告：「由下月一號起，月費由 $400 調整至 $460。多謝支持。」"
+      }
+    },
+    {
+      "id": "full",
+      "label": "講原因同安排",
+      "kind": "option",
+      "openings": {
+        "read": "健身室貼出通告：「租金加咗，我哋由下月一號起要將月費由 $400 加到 $460。現有會員原價保留三個月，新增兩堂夜晚班。有問題搵阿 Ken，佢今個星期每晚都喺度。」"
+      }
+    }
+  ],
+  "first_guess": {
+    "reg": -1,
+    "coach": 1,
+    "quiet": -1,
+    "new": -1
+  }
+}

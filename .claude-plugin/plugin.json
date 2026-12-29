@@ -1,0 +1,10 @@
+{
+  "name": "murmura",
+  "version": "1.0.0",
+  "description": "Interviews you, then simulates how the people involved may react to each other",
+  "author": { "name": "destinyfrancis" },
+  "repository": "https://github.com/destinyfrancis/Murmura",
+  "license": "AGPL-3.0-or-later",
+  "skills": ["./.agents/skills/"],
+  "agents": ["./.claude/agents/murmura-actor.md"]
+}

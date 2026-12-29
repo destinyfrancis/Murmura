@@ -1,0 +1,30 @@
+{
+  "title": "家務同屋企人",
+  "language": "zh-HK",
+  "kind": "marriage",
+  "adults_only": true,
+  "question": "兩個人嘅爭執會唔會愈嚟愈差，邊一步最值得改？",
+  "issue": "繼續一齊改善呢段婚姻",
+  "facts": [
+    {"id": "f1", "text": "兩人結婚八年，有一個五歲女，兩個都返全職。", "status": "fact", "known_by": ["ka", "man"]},
+    {"id": "f2", "text": "過去三個月，為洗碗同湊女嘈過最少六次。", "status": "fact", "known_by": ["ka", "man"]},
+    {"id": "f3", "text": "上次嘈交，阿文行咗入房鎖門，第二日先再講嘢。", "status": "fact", "known_by": ["ka", "man"]},
+    {"id": "f4", "text": "嘉欣覺得阿文唔重視佢，成日要佢開口先做。", "status": "feeling", "known_by": ["ka"]},
+    {"id": "f5", "text": "阿文部門上個月裁咗兩個人。", "status": "fact", "known_by": ["man"]},
+    {"id": "f6", "text": "阿文媽媽成日話嘉欣太惡，阿文從來冇出聲。", "status": "fact", "known_by": ["ka", "man"]},
+    {"id": "f7", "text": "阿文點解一嘈就收聲。", "status": "unknown", "known_by": []}
+  ],
+  "people": [
+    {"id": "ka", "name": "嘉欣", "role": "太太，做客戶服務", "goal": "想對方主動分擔，唔使次次開口", "secret": "上星期搵過單人單位嘅租金",
+     "traits": [{"text": "忍耐一輪之後會一次過爆發，翻舊帳", "from": ["f2", "f4"]}, {"text": "好介意奶奶嘅評價", "from": ["f6"]}]},
+    {"id": "man", "name": "阿文", "role": "丈夫，做物流", "goal": "想屋企安靜，唔好再嘈", "secret": "怕下一個被裁，但未同太太講",
+     "traits": [{"text": "受壓就收聲或者走開", "from": ["f3"]}, {"text": "唔識點同媽媽劃界線", "from": ["f6"]}]}
+  ],
+  "scenes": [
+    {"id": "sink", "title": "洗碗盆前", "opening": "平日夜晚十點。女兒瞓咗。洗碗盆堆滿碗，阿文坐喺梳化碌手機，嘉欣啱啱收工返到。", "beats": [["ka"], ["man"], ["ka"], ["man"]]},
+    {"id": "mother", "title": "奶奶嚟電", "opening": "星期六朝早，奶奶打電話嚟，開住喇叭，話嘉欣「連個家都打理唔好」。電話啱啱收線，兩人都聽到。", "beats": [["man"], ["ka"], ["man"]]},
+    {"id": "repair", "title": "女兒瞓咗之後", "opening": "同一晚，女兒瞓咗。兩人坐喺飯枱兩邊，電視熄咗。", "beats": [["ka"], ["man"], ["ka"]]}
+  ],
+  "versions": [{"id": "neutral", "label": "照用戶描述", "kind": "reading"}],
+  "first_guess": {"ka": 0, "man": 1}
+}

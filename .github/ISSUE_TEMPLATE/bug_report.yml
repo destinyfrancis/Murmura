@@ -37,16 +37,16 @@ body:
     id: version
     attributes:
       label: Version or commit
-      placeholder: main, v0.1.0, or commit SHA
+      placeholder: main or commit SHA
   - type: textarea
     id: environment
     attributes:
       label: Environment
-      placeholder: Python 3.11, Node 20, macOS 15, Chrome 125
+      placeholder: Python 3.12, macOS 15, Claude Code or Antigravity
   - type: textarea
     id: logs
     attributes:
       label: Relevant logs
-      description: Remove secrets, API keys, private text, and local-only paths before posting.
+      description: Remove names, messages and other private text before posting.
       render: shell
 
