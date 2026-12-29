@@ -1,0 +1,12 @@
+{
+  "name": "murmura",
+  "description": "Small simulations of real situations, played by separate agents",
+  "owner": { "name": "destinyfrancis" },
+  "plugins": [
+    {
+      "name": "murmura",
+      "source": "./",
+      "description": "Interviews you, then simulates how the people involved may react to each other"
+    }
+  ]
+}

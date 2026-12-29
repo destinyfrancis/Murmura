@@ -1,0 +1,194 @@
+{
+  "title": "The gate",
+  "language": "en",
+  "kind": "story",
+  "question": "Who breaks first when the refugees reach the gate?",
+  "issue": "opening the gate to the refugees",
+  "facts": [
+    {
+      "id": "f1",
+      "text": "The town has grain for forty days.",
+      "status": "fact",
+      "known_by": [
+        "mayor",
+        "miller"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "Two hundred people will arrive by nightfall.",
+      "status": "fact",
+      "known_by": [
+        "mayor",
+        "captain",
+        "healer",
+        "miller"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "Some of them are coughing.",
+      "status": "fact",
+      "known_by": [
+        "captain"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "The captain's brother left the town after a quarrel ten years ago.",
+      "status": "fact",
+      "known_by": [
+        "captain",
+        "healer"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "The miller thinks the mayor hides how little food there is.",
+      "status": "feeling",
+      "known_by": [
+        "miller"
+      ]
+    },
+    {
+      "id": "f6",
+      "text": "Whether the cough is dangerous.",
+      "status": "unknown",
+      "known_by": []
+    }
+  ],
+  "people": [
+    {
+      "id": "mayor",
+      "name": "Oda",
+      "role": "mayor",
+      "goal": "keep the town calm and stay trusted",
+      "secret": "has already promised grain to a neighbouring town",
+      "traits": [
+        {
+          "text": "announces decisions late",
+          "from": [
+            "f5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "captain",
+      "name": "Bram",
+      "role": "captain of the guard",
+      "goal": "no deaths on his watch",
+      "secret": "saw his brother among the refugees",
+      "traits": [
+        {
+          "text": "follows orders until they shame him",
+          "from": [
+            "f4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "healer",
+      "name": "Isha",
+      "role": "healer",
+      "goal": "treat whoever needs it",
+      "secret": "",
+      "traits": [
+        {
+          "text": "says uncomfortable things plainly",
+          "from": [
+            "f4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "miller",
+      "name": "Tomas",
+      "role": "miller",
+      "goal": "his family eats this winter",
+      "secret": "sold part of the grain",
+      "traits": [
+        {
+          "text": "counts everything aloud",
+          "from": [
+            "f1",
+            "f5"
+          ]
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "news",
+      "title": "Noon in the hall",
+      "opening": "Noon. A runner says two hundred people will reach the gate by nightfall.",
+      "beats": [
+        [
+          "mayor"
+        ],
+        [
+          "miller",
+          "healer"
+        ],
+        [
+          "captain"
+        ]
+      ],
+      "private": {
+        "captain": "You have just come from the wall. You heard coughing, and you saw your brother."
+      }
+    },
+    {
+      "id": "wall",
+      "title": "On the wall",
+      "opening": "Dusk. Bram and Isha stand alone on the wall. The first families are below.",
+      "beats": [
+        [
+          "healer"
+        ],
+        [
+          "captain"
+        ],
+        [
+          "healer"
+        ]
+      ]
+    },
+    {
+      "id": "gate",
+      "title": "At the gate",
+      "opening": "Night. All four stand at the gate. A child is crying outside and it has started to snow.",
+      "beats": [
+        [
+          "captain"
+        ],
+        [
+          "miller"
+        ],
+        [
+          "healer"
+        ],
+        [
+          "mayor"
+        ]
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "id": "plain",
+      "label": "As it stands",
+      "kind": "option",
+      "openings": {}
+    }
+  ],
+  "first_guess": {
+    "mayor": 0,
+    "captain": 1,
+    "healer": 2,
+    "miller": -2
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "title": "慢覆嘅訊息",
+  "language": "zh-HK",
+  "kind": "love",
+  "question": "佢係慢熱定係冇興趣？我應唔應該直接問？",
+  "issue": "兩個人行前一步",
+  "facts": [
+    {
+      "id": "f1",
+      "text": "兩人識咗兩個月，單獨食過四次飯。",
+      "status": "fact",
+      "known_by": [
+        "lok",
+        "yan"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "最近兩星期，恩恩由即日覆變成隔日先覆。",
+      "status": "fact",
+      "known_by": [
+        "lok",
+        "yan"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "恩恩講過上段感情完得好差，想慢慢嚟。",
+      "status": "fact",
+      "known_by": [
+        "lok",
+        "yan"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "阿樂覺得自己熱臉貼冷屁股。",
+      "status": "feeling",
+      "known_by": [
+        "lok"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "恩恩呢個月轉咗新工。",
+      "status": "fact",
+      "known_by": [
+        "lok",
+        "yan"
+      ]
+    },
+    {
+      "id": "f6",
+      "text": "恩恩慢覆嘅真正原因。",
+      "status": "unknown",
+      "known_by": []
+    }
+  ],
+  "people": [
+    {
+      "id": "lok",
+      "name": "阿樂",
+      "role": "二十九歲，設計師",
+      "goal": "想知道對方認唔認真",
+      "secret": "草擬過一段表白訊息，未敢send",
+      "traits": [
+        {
+          "text": "唔安樂就會扮輕鬆，用笑話試探",
+          "from": [
+            "f4"
+          ]
+        },
+        {
+          "text": "主動約人",
+          "from": [
+            "f1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yan",
+      "name": "恩恩",
+      "role": "二十八歲，啱啱轉工",
+      "goal": "唔想再揀錯人",
+      "secret": "",
+      "traits": [
+        {
+          "text": "怕被人催",
+          "from": [
+            "f3"
+          ]
+        },
+        {
+          "text": "忙起上嚟會唔記得覆訊息",
+          "from": [
+            "f2",
+            "f5"
+          ]
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "chat",
+      "title": "星期三夜晚嘅訊息",
+      "opening": "星期三夜晚十一點。恩恩啱啱先覆阿樂前一日問「週末得唔得閒」嘅訊息：「呢排好忙呀，睇下點」。",
+      "beats": [
+        [
+          "lok"
+        ],
+        [
+          "yan"
+        ],
+        [
+          "lok"
+        ],
+        [
+          "yan"
+        ]
+      ]
+    },
+    {
+      "id": "walk",
+      "title": "食完飯行去地鐵站",
+      "opening": "下個星期五，兩人終於食咗餐飯，而家行緊去地鐵站，仲有五分鐘路。",
+      "beats": [
+        [
+          "lok"
+        ],
+        [
+          "yan"
+        ],
+        [
+          "lok"
+        ],
+        [
+          "yan"
+        ]
+      ]
+    },
+    {
+      "id": "after",
+      "title": "返到屋企之後",
+      "opening": "兩人各自返到屋企，手機喺手。",
+      "beats": [
+        [
+          "yan"
+        ],
+        [
+          "lok"
+        ]
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "id": "kind",
+      "label": "慢熱同太忙",
+      "kind": "reading",
+      "people": {
+        "yan": "其實鍾意對方，但新工壓力大，又怕太快"
+      }
+    },
+    {
+      "id": "neutral",
+      "label": "照用戶描述",
+      "kind": "reading",
+      "people": {}
+    },
+    {
+      "id": "harsh",
+      "label": "享受有人關心",
+      "kind": "reading",
+      "people": {
+        "yan": "享受有人關心，但冇諗過同對方一齊"
+      }
+    }
+  ],
+  "first_guess": {
+    "lok": 1,
+    "yan": 0
+  },
+  "adults_only": true
+}

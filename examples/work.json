@@ -1,0 +1,190 @@
+{
+  "title": "開口加人工",
+  "language": "zh-HK",
+  "kind": "work",
+  "question": "第一次開口應該點講，邊個最可能卡住？",
+  "issue": "今季同阿晴加人工",
+  "facts": [
+    {
+      "id": "f1",
+      "text": "阿晴入職三年，人工未加過。",
+      "status": "fact",
+      "known_by": [
+        "ching",
+        "boss",
+        "hr"
+      ]
+    },
+    {
+      "id": "f2",
+      "text": "上季兩個同事離職，阿晴頂起佢哋嘅工作。",
+      "status": "fact",
+      "known_by": [
+        "ching",
+        "boss"
+      ]
+    },
+    {
+      "id": "f3",
+      "text": "公司話今年凍結預算，但仲請緊新人。",
+      "status": "fact",
+      "known_by": [
+        "ching",
+        "boss",
+        "hr"
+      ]
+    },
+    {
+      "id": "f4",
+      "text": "阿晴覺得經理一直當佢冇脾氣。",
+      "status": "feeling",
+      "known_by": [
+        "ching"
+      ]
+    },
+    {
+      "id": "f5",
+      "text": "經理上次話「年尾再講」。",
+      "status": "fact",
+      "known_by": [
+        "ching",
+        "boss"
+      ]
+    },
+    {
+      "id": "f6",
+      "text": "經理有冇權自己批。",
+      "status": "unknown",
+      "known_by": []
+    }
+  ],
+  "people": [
+    {
+      "id": "ching",
+      "name": "阿晴",
+      "role": "營運主任",
+      "goal": "今季加一成人工",
+      "secret": "收到另一間公司面試邀請",
+      "traits": [
+        {
+          "text": "唔慣為自己爭取，講兩句就會讓步",
+          "from": [
+            "f4",
+            "f5"
+          ]
+        },
+        {
+          "text": "記得晒自己做過咩",
+          "from": [
+            "f2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boss",
+      "name": "陳經理",
+      "role": "阿晴嘅直屬上司",
+      "goal": "留住人手，又唔使同上面拗數",
+      "secret": "",
+      "traits": [
+        {
+          "text": "鍾意拖，用「遲啲先」避開決定",
+          "from": [
+            "f5"
+          ]
+        },
+        {
+          "text": "清楚邊個做得嘢",
+          "from": [
+            "f2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hr",
+      "name": "Mandy",
+      "role": "人事主任",
+      "goal": "守住預算規矩",
+      "secret": "",
+      "traits": [
+        {
+          "text": "凡事問先例",
+          "from": [
+            "f3"
+          ]
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ask",
+      "title": "一對一會議",
+      "opening": "星期二下晝，每月一次嘅一對一會議。陳經理話：「仲有冇其他嘢？」",
+      "beats": [
+        [
+          "ching"
+        ],
+        [
+          "boss"
+        ],
+        [
+          "ching"
+        ],
+        [
+          "boss"
+        ]
+      ]
+    },
+    {
+      "id": "behind",
+      "title": "經理同人事傾",
+      "opening": "第二日，陳經理行到人事部，得佢同 Mandy 兩個。",
+      "beats": [
+        [
+          "boss"
+        ],
+        [
+          "hr"
+        ],
+        [
+          "boss"
+        ]
+      ]
+    },
+    {
+      "id": "follow",
+      "title": "一星期後",
+      "opening": "一星期後，陳經理叫阿晴入會議室，Mandy 都喺度。",
+      "beats": [
+        [
+          "boss"
+        ],
+        [
+          "ching"
+        ],
+        [
+          "hr"
+        ],
+        [
+          "ching"
+        ]
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "id": "neutral",
+      "label": "照用戶描述",
+      "kind": "reading",
+      "people": {}
+    }
+  ],
+  "first_guess": {
+    "ching": 2,
+    "boss": 0,
+    "hr": -1
+  }
+}
