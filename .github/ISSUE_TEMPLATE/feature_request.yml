@@ -26,12 +26,11 @@ body:
     attributes:
       label: Area
       options:
-        - Graph build
-        - Environment setup
+        - Interview and guides
         - Simulation
+        - Quality checks
         - Report
-        - Interaction
-        - Frontend
+        - Another coding agent
         - Documentation
         - Other
 
